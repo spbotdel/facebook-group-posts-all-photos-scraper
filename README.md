@@ -561,7 +561,6 @@ Facebook CDN URLs are tokenized and can expire. The Actor returns source URLs at
 
 **$2.99 per 1,000 Facebook group posts** (Free/Bronze plans), plus a `$0.00005` Actor-start event.
 Store discounts for paid Apify plans: Silver `$2.69`, Gold/Platinum/Diamond `$2.49` per 1,000 posts.
-New pricing is effective from 2026-10-06; runs started before that date are billed at the previous `$2.49` list price.
 
 | Results | Post-result charge |
 | ---: | ---: |
@@ -590,7 +589,7 @@ No. Only public groups are supported. Private, closed and login-only groups are 
 
 ### How much does it cost to scrape Facebook group posts?
 
-FREE and BRONZE cost 0.00249 USD per post, Silver 0.00237 and Gold or higher 0.00224. A run also has a 0.00005 USD start event and a 0.02 USD minimum charge cap. For example, 1,000 posts cost about 2.49 USD plus the start event.
+FREE and BRONZE cost 0.00299 USD per post, Silver 0.00269 and Gold or higher 0.00249. A run also has a 0.00005 USD start event and a 0.02 USD minimum charge cap. For example, 1,000 posts cost about 2.99 USD on FREE or BRONZE plus the start event.
 
 ### Why did a group return fewer posts than expected?
 
@@ -657,9 +656,13 @@ Use this Actor only for public data you are allowed to collect and process. Resp
 | [Historical Facebook group backfill](https://apify.com/spbotdel/facebook-group-posts-all-photos-scraper/examples/historical-facebook-group-backfill) | Older posts with cursor continuation. |
 | [Monitor public Facebook groups](https://apify.com/spbotdel/facebook-group-posts-all-photos-scraper/examples/monitor-public-facebook-groups) | Multi-group monitoring. |
 
-### Related Actor
+### Related Actors
 
-Need posts from public personal profiles instead of groups? Use [Facebook Profile Posts & All Photos Scraper](https://apify.com/spbotdel/facebook-profile-posts-all-photos-scraper).
+| Need | Actor |
+| --- | --- |
+| Posts and all recoverable photos from public personal profiles | [Facebook Profile Posts & All Photos Scraper](https://apify.com/spbotdel/facebook-profile-posts-all-photos-scraper) |
+| Group, page or profile posts together with comments and replies | [Facebook Posts & Comments Scraper](https://apify.com/spbotdel/facebook-group-posts-comments-scraper) |
+| Comments and reply threads for post URLs you already have | [Facebook Post Comments Scraper](https://apify.com/spbotdel/facebook-comments-scraper) |
 
 ### Documentation
 
