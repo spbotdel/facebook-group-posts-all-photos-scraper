@@ -5,9 +5,17 @@
 [![AI agents](https://img.shields.io/badge/AI%20agents-MCP%20ready-6f42c1)](https://docs.apify.com/integrations/mcp)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-Scrape **latest or historical posts from public Facebook groups** into clean, agent-ready JSON. Get post text, Facebook creation timestamps, authors, engagement counters, stable post URLs, and **all recoverable photo URLs**, including photos hidden behind Facebook `+N` grids.
+**Facebook group scraper that returns every recoverable photo URL in the same row as the post**, including photos hidden behind Facebook's `+N` overlay. It reads public groups only, needs no Facebook login or cookies, and outputs clean JSON with post text, creation timestamps, authors, engagement counters and stable post URLs.
 
-> **One paid result = one Facebook group post.** Expanded photo URLs are included in the same dataset row and the same per-post price. No Facebook account or cookie input is required from the user.
+| What you get | Feed-only scraper | This Actor |
+| --- | --- | --- |
+| Photos | 4-5 preview images plus a `+N` count | Every recoverable photo URL in the same row as the post |
+| Diagnostics | Often a bare count | `media_preview_count`, `media_final_count`, `media_completeness` and `media_review_severity` on every row |
+| Coverage | Unclear when a run stops early | `coverage_status` per row and `coverageStatus` in `SUMMARY` |
+
+**From $2.99 per 1,000 posts on Free/Bronze, lower than the official Facebook Groups Scraper on those plans ($5.00 / $4.00). Photos are included, with no per-photo fee.** One paid result is one group post. See [Pricing](#pricing).
+
+Limits: public groups only, Facebook CDN photo URLs can expire, and Facebook sometimes hides media from logged-out visitors.
 
 **Agent Skill:** use the [facebook-intelligence skill](https://github.com/spbotdel/facebook-intelligence-skill) to route requests across all four spbotdel Facebook Actors through Apify MCP.
 
@@ -559,8 +567,10 @@ Facebook CDN URLs are tokenized and can expire. The Actor returns source URLs at
 
 ## Pricing
 
+<!-- prices: live API 2026-11-27, GOLD+ decrease applied 2026-11-27 -->
+
 **$2.99 per 1,000 Facebook group posts** (Free/Bronze plans), plus a `$0.00005` Actor-start event.
-Store discounts for paid Apify plans: Silver `$2.69`, Gold/Platinum/Diamond `$2.49` per 1,000 posts.
+Store discounts for paid Apify plans: Silver `$2.69`, Gold/Platinum/Diamond `$1.99` per 1,000 posts.
 
 | Results | Post-result charge |
 | ---: | ---: |
@@ -589,7 +599,7 @@ No. Only public groups are supported. Private, closed and login-only groups are 
 
 ### How much does it cost to scrape Facebook group posts?
 
-FREE and BRONZE cost 0.00299 USD per post, Silver 0.00269 and Gold or higher 0.00249. A run also has a 0.00005 USD start event and a 0.02 USD minimum charge cap. For example, 1,000 posts cost about 2.99 USD on FREE or BRONZE plus the start event.
+FREE and BRONZE cost 0.00299 USD per post, Silver 0.00269 and Gold or higher 0.00199. A run also has a 0.00005 USD start event and a 0.02 USD minimum charge cap. For example, 1,000 posts cost about 2.99 USD on FREE or BRONZE plus the start event.
 
 ### Why did a group return fewer posts than expected?
 
